@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEATH SQUAD | Minecraft Bedrock</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/josueazevedojunior-boop/fotos-site-servidor/main/logo.jpeg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0e1015;
+      color: #fff;
+      font-family: Roboto, Arial, sans-serif;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Padrão (computador / telas largas) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      background: linear-gradient(rgba(8, 10, 15, .001), rgba(8, 10, 15, .001)), url("https://raw.githubusercontent.com/josueazevedojunior-boop/fotos-site-servidor/main/fundo2.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* Celular (telas até 600px) */
+    @media (max-width: 600px) {
+      body::before {
+        background: linear-gradient(rgba(8, 10, 15, .001), rgba(8, 10, 15, .001)),
+                    url("https://raw.githubusercontent.com/josueazevedojunior-boop/fotos-site-servidor/main/fundo2%20para%20celular.png");
+        background-size: cover;
+        background-position: center;
+      }
+    }
+
+    @keyframes pulsarVerde {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 8px #00ff91;
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.82);
+        box-shadow: 0 0 2px #00ff91;
+      }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      min-height: 84px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(14, 16, 21, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 255, 145, 0.16);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-area img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 145, 0.35);
+    }
+
+    .secao-subtitulo {
+      text-align: center;
+      color: #c6b99d;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: -10px auto 24px;
+      max-width: 560px;
+    }
+
+    .logo-area h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: clamp(10px, 1.4vw, 15px);
+      color: #00ff91;
+      text-shadow: 0 0 12px rgba(0, 255, 145, 0.7);
+      cursor: pointer;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 255, 145, 0.1);
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      color: #8affcb;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-badge.offline {
+      background: rgba(255, 107, 107, 0.12);
+      border-color: rgba(255, 107, 107, 0.45);
+      color: #ff9b9b;
+    }
+
+    .status-badge.indisponivel {
+      background: rgba(255, 198, 92, 0.12);
+      border-color: rgba(255, 198, 92, 0.45);
+      color: #ffd580;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00ff91;
+      animation: pulsarVerde 1.8s infinite ease-in-out;
+    }
+
+    .status-badge.offline .status-dot {
+      background: #ff6b6b;
+      box-shadow: 0 0 8px #ff6b6b;
+      animation: none;
+    }
+
+    .status-badge.indisponivel .status-dot {
+      background: #ffc65c;
+      box-shadow: 0 0 8px #ffc65c;
+      animation: none;
+    }
+
+    .controles-direita {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .usuario-header-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 999px;
+      background: rgba(20, 23, 33, 0.9);
+      border: 1px solid rgba(0, 255, 145, 0.4);
+      color: #00ff91;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .usuario-header-badge.visivel {
+      display: inline-flex;
+    }
+
+    .usuario-header-badge:hover {
+      background: rgba(0, 255, 145, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .usuario-header-skin {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 255, 145, 0.45);
+      background: #12141d;
+      flex-shrink: 0;
+    }
+
+    .menu-wrapper {
+      position: relative;
+    }
+
+    .menu-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      line-height: 1;
+      color: #00ff91;
+      background: rgba(23, 25, 35, 0.88);
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      border-radius: 12px;
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .menu-icon:hover {
+      background: rgba(0, 255, 145, 0.15);
+    }
+
+    .menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 215px;
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(20, 23, 33, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 255, 145, 0.3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 120;
+    }
+
+    .menu.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .menu a,
+    .menu-btn-login {
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: #e6dfd1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      background: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu a:hover,
+    .menu a.ativo-aba,
+    .menu-btn-login:hover {
+      color: #00ff91;
+      background: rgba(0, 255, 145, 0.12);
+    }
+
+    .menu a.ativo-aba {
+      border-color: rgba(0, 255, 145, 0.35);
+    }
+
+    .menu-btn-login.logado {
+      color: #00ff91;
+      border-color: rgba(0, 255, 145, 0.35);
+      background: rgba(0, 255, 145, 0.08);
+    }
+
+    @media (max-width: 720px) {
+      header {
+        min-height: 76px;
+        padding: 10px 14px;
+      }
+
+      .logo-area img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .status-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+
+      .usuario-header-badge {
+        padding: 5px 10px 5px 6px;
+        font-size: 12px;
+      }
+
+      .usuario-header-skin {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    main {
+      min-height: calc(100vh - 90px);
+      padding: clamp(75px, 12vh, 130px) 20px 70px;
+      background: linear-gradient(rgba(8, 10, 15, .22), rgba(8, 10, 15, .42));
+    }
+
+    .hero-logo {
+      width: 205px;
+      height: 205px;
+      object-fit: cover;
+      border-radius: 30px;
+      box-shadow: 0 0 45px rgba(0, 255, 145, .16);
+      margin-bottom: 55px;
+    }
+
+    .titulo {
+      font-family: 'Press Start 2P', cursive;
+      color: #00ff91;
+      font-size: clamp(18px, 4vw, 32px);
+      line-height: 1.55;
+      text-shadow: 0 0 14px rgba(0, 255, 145, 0.32);
+      margin-bottom: 14px;
+    }
+
+    .subtitulo {
+      position: relative;
+      display: inline-block;
+      font-size: clamp(14px, 2.3vw, 20px);
+      font-weight: 500;
+      color: #d8d1c2;
+      letter-spacing: 0.6px;
+      line-height: 1.5;
+      padding-bottom: 12px;
+      margin-bottom: 48px;
+    }
+
+    .subtitulo::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(72%, 220px);
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00ff91 0%, #00ff91 52%, #ff843d 52%, #ff843d 100%);
+    }
+
+    .rotulo-conexao {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: #9fa8bd;
+      margin-bottom: 12px;
+    }
+
+    .bloco-mc {
+      background: rgba(20, 23, 33, 0.92);
+      border: 2px solid #3d4257;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.04), 0 14px 32px rgba(0, 0, 0, 0.45);
+      border-radius: 16px;
+    }
+
+    .ip-box {
+      max-width: 560px;
+      margin: 0 auto 20px;
+      padding: 20px 16px;
+      color: #e6dfd1;
+      overflow-wrap: anywhere;
+    }
+
+    .ip-principal {
+      font-size: clamp(14px, 2.5vw, 19px);
+      letter-spacing: 1px;
+      color: #00ff91;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .ip-detalhes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #c6b99d;
+    }
+
+    .ip-chip {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid #383d52;
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: #e6dfd1;
+      font-size: 13px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ip-chip:hover {
+      border-color: #00ff91;
+      color: #00ff91;
+    }
+
+    .jogadores-info {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #8affcb;
+      font-weight: 700;
+    }
+
+    .lista-players-online {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .player-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 255, 145, 0.1);
+      border: 1px solid rgba(0, 255, 145, 0.28);
+      color: #c9ffe8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .acoes-ip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .botao-copiar,
+    .botao-entrar-mc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(120deg, #164b3e, #246b58);
+      color: #fff;
+      text-decoration: none;
+      border: 0;
+      border-radius: 17px;
+      padding: 18px 26px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .botao-entrar-mc {
+      background: linear-gradient(120deg, #16ce70, #159d83);
+      box-shadow: 0 0 22px rgba(0, 255, 145, 0.2);
+    }
+
+    .botao-copiar:hover,
+    .botao-entrar-mc:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 25px #00ff9155;
+    }
+
+    .botao-secundario {
+      padding: 18px 22px;
+      border-radius: 17px;
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      background: rgba(20, 23, 33, 0.9);
+      color: #8affcb;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .botao-secundario:hover {
+      background: rgba(0, 255, 145, 0.12);
+      transform: translateY(-2px);
+    }
+
+    #mensagem {
+      min-height: 28px;
+      margin-top: 15px;
+      color: #00ff91;
+      font-weight: 600;
+    }
+
+    .edicoes {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0 45px;
+    }
+
+    .edicoes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .edicao.discord-comunidade {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-color: #6d78ff;
+      background: rgba(88, 101, 242, 0.16);
+      color: #dce0ff;
+      text-decoration: none;
+    }
+
+    .edicao.discord-comunidade:hover {
+      background: rgba(88, 101, 242, 0.3);
+      border-color: #939cff;
+      color: #ffffff;
+    }
+
+    .icone-discord {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      filter: invert(84%) sepia(17%) saturate(1376%) hue-rotate(196deg) brightness(104%) contrast(103%);
+    }
+
+    .edicao {
+      padding: 14px 26px;
+      border-radius: 35px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .whatsapp-comunidade {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(120deg, #169c46, #25d366);
+      border: 1px solid rgba(37, 211, 102, 0.7);
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .whatsapp-comunidade:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 26px rgba(37, 211, 102, 0.45);
+    }
+
+    .icone-whatsapp {
+      width: 20px;
+      height: 20px;
+      filter: invert(1);
+    }
+
+    /* Abas separadas acessadas pelo menu */
+    .pagina-menu {
+      max-width: 760px;
+      margin: 24px auto 0;
+      text-align: left;
+      display: none;
+    }
+
+    .pagina-menu.ativa {
+      display: block;
+    }
+
+    .barra-voltar {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .btn-voltar {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      background: rgba(20, 23, 33, 0.92);
+      color: #8affcb;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-voltar:hover {
+      background: rgba(0, 255, 145, 0.14);
+      transform: translateX(-2px);
+    }
+
+    .secao-info {
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .secao-titulo {
+      font-family: 'Press Start 2P', cursive;
+      font-size: clamp(13px, 2.3vw, 18px);
+      color: #00ff91;
+      text-align: center;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .card-mc {
+      padding: 20px;
+    }
+
+    .card-mc h4 {
+      color: #00ff91;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .card-mc p {
+      color: #d6d0c4;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Ranking */
+    .lista-ranking {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ranking-item {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ranking-esq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ranking-pos {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      background: rgba(0, 255, 145, 0.14);
+      border: 1px solid rgba(0, 255, 145, 0.4);
+      color: #00ff91;
+    }
+
+    .ranking-nome {
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .ranking-feito {
+      color: #c6b99d;
+      font-size: 13px;
+    }
+
+    .ranking-pontos {
+      color: #8affcb;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Sugestões */
+    .form-sugestao {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .form-sugestao select,
+    .form-sugestao textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #3c3f52;
+      background: #12141d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .form-sugestao textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .lista-sugestoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sugestao-item {
+      padding: 16px 18px;
+    }
+
+    .sugestao-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #00ff91;
+      font-weight: 700;
+    }
+
+    .sugestao-texto {
+      color: #e6dfd1;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .sugestao-rodape {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge-status-sugestao {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .badge-status-sugestao.em-analise {
+      background: rgba(255, 198, 92, 0.14);
+      border: 1px solid rgba(255, 198, 92, 0.5);
+      color: #ffd580;
+    }
+
+    .badge-status-sugestao.aprovada {
+      background: rgba(0, 255, 145, 0.14);
+      border: 1px solid rgba(0, 255, 145, 0.5);
+      color: #8affcb;
+    }
+
+    .badge-status-sugestao.reprovada {
+      background: rgba(255, 107, 107, 0.14);
+      border: 1px solid rgba(255, 107, 107, 0.5);
+      color: #ff9b9b;
+    }
+
+    .adm-acoes-sugestao {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-status-adm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #3c3f52;
+      background: #12141d;
+      color: #d6d0c4;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-status-adm:hover {
+      border-color: #00ff91;
+      color: #00ff91;
+    }
+
+    .btn-status-adm.ativo {
+      border-color: #00ff91;
+      background: rgba(0, 255, 145, 0.16);
+      color: #fff;
+    }
+
+/* Loja / Vitrine de Downloads */
+    .grid-downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .download-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .download-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .download-categoria {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8affcb;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .badge-dev {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(255, 198, 92, 0.14);
+      border: 1px solid rgba(255, 198, 92, 0.5);
+      color: #ffd580;
+    }
+
+    .download-titulo {
+      color: #00ff91;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .download-desc {
+      color: #c6b99d;
+      font-size: 13px;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .btn-baixar-card {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      background: rgba(20, 23, 33, 0.9);
+      color: #8affcb;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-baixar-card:hover {
+      background: rgba(0, 255, 145, 0.14);
+      transform: translateY(-2px);
+    }
+
+.form-galeria {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .form-galeria input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #3c3f52;
+      background: #12141d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .aviso-login-galeria {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .aviso-login-galeria p {
+      color: #e6dfd1;
+      font-size: 14px;
+    }
+
+    /* Galeria de Bases */
+    .grid-galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .galeria-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .galeria-thumb {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      background: rgba(14, 16, 21, 0.85);
+      border-radius: 12px;
+      border: 1px solid #383d52;
+      cursor: zoom-in;
+    }
+
+.acoes-comunidade {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #6d78ff;
+      background: rgba(88, 101, 242, 0.18);
+      color: #dce0ff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-discord:hover {
+      background: rgba(88, 101, 242, 0.32);
+      border-color: #939cff;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    
+    .galeria-rodape {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .galeria-titulo {
+      color: #00ff91;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .galeria-autor {
+      color: #c6b99d;
+      font-size: 13px;
+    }
+
+    /* Equipe */
+    .grid-equipe {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .membro-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .membro-cargo {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 255, 145, 0.12);
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      color: #8affcb;
+    }
+
+    .membro-nome {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .membro-bio {
+      color: #c6b99d;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* FAQ */
+    .lista-faq {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      padding: 18px 20px;
+    }
+
+    .faq-pergunta {
+      color: #00ff91;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .faq-resposta {
+      color: #d6d0c4;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .botao-copiar img,
+    .icone-copy {
+      width: 22px;
+      height: 22px;
+      max-width: 22px;
+      max-height: 22px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: invert(1) brightness(1.2);
+    }
+
+    footer {
+      padding: 35px 15px;
+      background: rgba(9, 11, 16, .93);
+      border-top: 1px solid #242630;
+      color: #aaa;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: #00ff91;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-top: 105px;
+      }
+
+      .hero-logo {
+        width: 190px;
+        height: 190px;
+        margin-bottom: 48px;
+      }
+
+      .subtitulo {
+        margin-bottom: 45px;
+      }
+
+      .ip-box {
+        padding: 20px 12px;
+      }
+    }
+
+    .feed-social {
+      max-width: 680px;
+      margin: 50px auto 0;
+      text-align: left;
+    }
+
+    .feed-titulo {
+      font-family: 'Press Start 2P', cursive;
+      font-size: clamp(13px, 2.3vw, 18px);
+      color: #00ff91;
+      text-align: center;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .aviso-login-mural {
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .aviso-login-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .aviso-login-mural p {
+      color: #e6dfd1;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .aviso-login-mural strong {
+      color: #00ff91;
+    }
+
+    .perfil-skin-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .perfil-skin-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #c6b99d;
+    }
+
+    .perfil-skin-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status-skin-msg {
+      width: 100%;
+      font-size: 12px;
+      color: #8affcb;
+    }
+
+    .filtros-mural {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .filtros-mural input {
+      flex: 1 1 220px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #3c3f52;
+      background: rgba(18, 20, 29, 0.92);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .btn-filtro {
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid #3c3f52;
+      background: rgba(26, 28, 40, 0.92);
+      color: #d6d0c4;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-filtro.ativo {
+      border-color: #00ff91;
+      color: #00ff91;
+      background: rgba(0, 255, 145, 0.12);
+    }
+
+    .form-post {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .form-post input,
+    .form-post textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #3c3f52;
+      background: #12141d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .form-post textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn-publicar {
+      align-self: flex-end;
+      background: linear-gradient(120deg, #16ce70, #159d83);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .lista-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .post-item {
+      padding: 18px;
+    }
+
+    .post-cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #00ff91;
+      font-weight: bold;
+    }
+
+    .post-autor-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-skin {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 255, 145, 0.4);
+      background: #12141d;
+      flex-shrink: 0;
+    }
+   
+    .tag-adm {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      margin-left: 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(255, 198, 92, 0.16);
+      border: 1px solid rgba(255, 198, 92, 0.55);
+      color: #ffd580;
+    }
+
+    .post-hora {
+      color: #999;
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    .post-texto {
+      color: #e6dfd1;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-rodape {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-acao-post {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 145, 0.3);
+      background: rgba(18, 20, 29, 0.9);
+      color: #8affcb;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-acao-post:hover {
+      background: rgba(0, 255, 145, 0.14);
+      transform: scale(1.03);
+    }
+
+    .btn-acao-post.curtido {
+      background: rgba(0, 255, 145, 0.22);
+      border-color: #00ff91;
+      color: #fff;
+    }
+
+    .btn-excluir-post {
+      border-color: rgba(255, 107, 107, 0.45);
+      color: #ff9b9b;
+    }
+
+    .btn-excluir-post:hover {
+      background: rgba(255, 107, 107, 0.16);
+    }
+
+    .paginacao-mural {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .area-comentarios {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .area-comentarios.aberta {
+      display: flex;
+    }
+
+    .lista-comentarios {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .comentario-item {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid #2e3346;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .comentario-topo {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: #8affcb;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .comentario-hora {
+      color: #888;
+      font-weight: 400;
+    }
+
+    .comentario-texto {
+      color: #e6dfd1;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .form-comentario {
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-comentario input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #3c3f52;
+      background: #12141d;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .form-comentario button {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(120deg, #16ce70, #159d83);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .campo-foto {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .campo-foto input[type="file"] {
+      padding: 10px;
+      background: #12141d;
+      border: 1px dashed #3c3f52;
+      border-radius: 12px;
+      color: #ccc;
+      cursor: pointer;
+    }
+
+    .post-imagem {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 12px;
+      border: 1px solid #3c3f52;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 8, 12, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.aberto {
+      display: flex;
+    }
+
+    .modal-zoom img {
+      max-width: 95vw;
+      max-height: 85vh;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 255, 145, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .fechar-modal {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 23, 33, 0.9);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .caixa-login {
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      text-align: left;
+      position: relative;
+    }
+
+    .caixa-login h3 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: #00ff91;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .caixa-login p {
+      color: #c6b99d;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .caixa-login form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .caixa-login input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #3c3f52;
+      background: #12141d;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .login-erro {
+      color: #ff7b7b;
+      font-size: 13px;
+      min-height: 18px;
+    }
+
+    .login-acoes {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header id="headerSite">
+    <div class="logo-area">
+      <img src="https://raw.githubusercontent.com/josueazevedojunior-boop/fotos-site-servidor/main/logo.jpeg" alt="Logo do servidor" onclick="voltarInicio()" style="cursor: pointer;">
+      <h1 onclick="voltarInicio()">DEATH SQUAD</h1>
+      <span class="status-badge" id="badgeStatusHeader" title="Status do servidor Bedrock">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="textoStatusHeader">Verificando...</span>
+      </span>
+    </div>
+
+    <div class="controles-direita">
+      <button type="button" class="usuario-header-badge" id="usuarioConectadoHeader" title="Jogador conectado">
+        <img class="usuario-header-skin" id="skinConectadoHeader" src="https://mc-heads.net/avatar/Steve/40" alt="Skin do jogador">
+        <span id="nickConectadoHeader"></span>
+      </button>
+
+      <div class="menu-wrapper">
+        <button type="button" class="menu-icon" id="btnMenu" onclick="abrirMenu()" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+        <nav class="menu" id="menu" aria-label="Navegação principal">
+          <a href="#inicio" data-aba="inicio" class="ativo-aba" onclick="abrirAbaMenu(event, 'inicio')">Início</a>
+          <button type="button" class="menu-btn-login" id="btnMenuLogin" onclick="abrirModalLogin()">Login</button>
+          <a href="#downloads" data-aba="downloads" onclick="abrirAbaMenu(event, 'downloads')">Downloads</a>
+          <a href="#galeria" data-aba="galeria" onclick="abrirAbaMenu(event, 'galeria')">Galeria</a>
+          <a href="#ranking" data-aba="ranking" onclick="abrirAbaMenu(event, 'ranking')">Ranking</a>
+          <a href="#sugestoes" data-aba="sugestoes" onclick="abrirAbaMenu(event, 'sugestoes')">Sugestões</a>
+          <a href="#equipe" data-aba="equipe" onclick="abrirAbaMenu(event, 'equipe')">Equipe</a>
+          <a href="#faq" data-aba="faq" onclick="abrirAbaMenu(event, 'faq')">FAQ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Conteúdo fixo da página inicial -->
+    <div id="homePrincipal">
+      <img class="hero-logo" src="https://raw.githubusercontent.com/josueazevedojunior-boop/fotos-site-servidor/main/logo.jpeg" alt="Logo DEATH SQUAD">
+      <h2 class="titulo">DEATH SQUAD</h2>
+      <p class="subtitulo">Base da tropa no Minecraft Bedrock</p>
+
+      <section id="servidor">
+        <div class="rotulo-conexao">Acesso ao Servidor</div>
+        <div class="ip-box bloco-mc">
+          <div class="ip-principal">plus-11.bedhosting.com.br:12016</div>
+          <div class="ip-detalhes">
+            <button type="button" class="ip-chip" onclick="copiarTexto('plus-11.bedhosting.com.br', 'Endereço IP copiado!')">
+              IP: plus-11.bedhosting.com.br
+            </button>
+            <button type="button" class="ip-chip" onclick="copiarTexto('12016', 'Porta 12016 copiada!')">
+              Porta: 12016
+            </button>
+          </div>
+          <div class="jogadores-info" id="infoJogadores">Jogadores online: Verificando...</div>
+          <div class="lista-players-online" id="listaPlayersOnline"></div>
+        </div>
+
+        <div class="acoes-ip">
+          <a class="botao-entrar-mc" href="minecraft://?addExternalServer=DEATH%20SQUAD|plus-11.bedhosting.com.br:12016">
+            ▶ Entrar no Bedrock
+          </a>
+          <button type="button" class="botao-copiar" onclick="copiarIP()">
+            <img class="icone-copy" src="https://raw.githubusercontent.com/josueazevedojunior-boop/fotos-site-servidor/main/copy.png" alt="Copiar">
+            Copiar IP Completo
+          </button>
+          <button type="button" class="botao-secundario" onclick="alternarGuiaConexao()">
+            Como entrar no Bedrock
+          </button>
+        </div>
+
+        <div id="mensagem" aria-live="polite"></div>
+
+        <div id="guiaConexao" class="bloco-mc card-mc" style="display: none; max-width: 620px; margin: 18px auto 0; text-align: left;">
+          <h4>Como conectar no Minecraft Bedrock</h4>
+          <p>
+1. Clique em <strong>Entrar no Bedrock</strong> (em dispositivos compatíveis) ou abra o <strong>Minecraft Bedrock</strong> e vá em <strong>Jogar → Servidores</strong>.<br>
+2. Se precisar adicionar manualmente, clique em <strong>Adicionar Servidor</strong> e preencha <strong>DEATH SQUAD</strong> no nome.<br>
+3. Cole o endereço <strong>plus-11.bedhosting.com.br</strong> e a porta <strong>12016</strong>, salve e entre!
+          </p>
+        </div>
+
+        <div class="edicoes">
+        <a class="edicao whatsapp-comunidade" href="https://chat.whatsapp.com/CinKQDZ4iSi7FgbF3sIwtw" target="_blank" rel="noopener noreferrer">
+          <img class="icone-whatsapp" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/whatsapp.svg" alt="">
+          WhatsApp da Comunidade
+        </a>
+        <a class="edicao discord-comunidade" href="https://discord.gg/RH4jzpqaMY" target="_blank" rel="noopener noreferrer">
+          <img class="icone-discord" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/discord.svg" alt="">
+          Discord da Comunidade
+        </a>
+      </div>
+
+      <section id="publicacoes" class="feed-social">
+        <h3 class="feed-titulo">Mural dos Jogadores</h3>
+
+        <div id="avisoLoginMural" class="bloco-mc aviso-login-mural">
+          <div class="aviso-login-topo">
+            <p>Para publicar no mural, entre com seu <strong>Número</strong> e seu <strong>Nick</strong> cadastrado.</p>
+            <button type="button" class="btn-filtro ativo" onclick="abrirModalLogin()">Fazer Login</button>
+          </div>
+        </div>
+
+        <form class="form-post bloco-mc" id="formPost" style="display: none;">
+          <input type="text" id="nickJogador" placeholder="Seu nick no Minecraft" maxlength="25" required>
+          <textarea id="textoPost" placeholder="O que está rolando no servidor?" maxlength="300" required></textarea>
+          <label class="campo-foto">
+            <span>Anexar print (opcional):</span>
+            <input type="file" id="fotoPost" accept="image/*">
+          </label>
+          <button type="submit" class="btn-publicar">Publicar</button>
+        </form>
+
+        <div class="filtros-mural">
+          <input type="search" id="filtroNick" placeholder="Filtrar por nick do jogador...">
+          <button type="button" class="btn-filtro" id="btnFiltroFotos">Apenas com print</button>
+        </div>
+
+        <div class="lista-posts" id="listaPosts"></div>
+        <div class="paginacao-mural" id="paginacaoMural"></div>
+      </section>
+    </div>
+
+    <!-- Abas separadas acessadas pelo menu -->
+    <section id="downloads" class="pagina-menu secao-info">
+      <div class="barra-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar para o Início</button>
+      </div>
+      <h3 class="secao-titulo">Downloads</h3>
+      <p class="secao-subtitulo">Texturas e arquivos gratuitos oficiais do DEATH SQUAD para Minecraft Bedrock.</p>
+      <div class="grid-downloads" id="gridDownloads"></div>
+    </section>
+
+    <section id="galeria" class="pagina-menu secao-info">
+      <div class="barra-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar para o Início</button>
+      </div>
+      <h3 class="secao-titulo">Galeria Colossal</h3>
+      <p class="secao-subtitulo">Construções, projetos e cantos marcantes da tropa no servidor.</p>
+
+      <div id="avisoLoginGaleria" class="bloco-mc aviso-login-galeria">
+        <p>Faça <strong>Login</strong> para enviar sua foto para a Galeria Colossal.</p>
+        <button type="button" class="btn-filtro ativo" onclick="abrirModalLogin()">Fazer Login</button>
+      </div>
+
+      <form class="bloco-mc form-galeria" id="formGaleria" style="display: none;">
+        <input type="text" id="tituloFotoGaleria" placeholder="Nome da construção ou base (ex: Base da Tropa)" maxlength="60" required>
+        <label class="campo-foto">
+          <span>Escolher foto :</span>
+          <input type="file" id="arquivoFotoGaleria" accept="image/*" required>
+        </label>
+        <button type="submit" class="btn-publicar" id="btnEnviarGaleria">Enviar para a Galeria</button>
+      </form>
+
+      <div class="grid-galeria" id="gridGaleria"></div>
+    </section>
+
+    <section id="ranking" class="pagina-menu secao-info">
+      <div class="barra-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar para o Início</button>
+      </div>
+      <h3 class="secao-titulo">Ranking da Temporada</h3>
+      <div class="lista-ranking" id="listaRanking"></div>
+    </section>
+
+    <section id="sugestoes" class="pagina-menu secao-info">
+      <div class="barra-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar para o Início</button>
+      </div>
+      <h3 class="secao-titulo">Sugestões da Tropa</h3>
+      <form class="bloco-mc form-sugestao" id="formSugestao">
+        <select id="categoriaSugestao">
+          <option value="Evento">Ideia de Evento</option>
+          <option value="Servidor">Melhoria no Servidor</option>
+          <option value="Regras">Ajuste de Regras</option>
+          <option value="Site">Sugestão para o Site</option>
+        </select>
+        <textarea id="textoSugestao" placeholder="Mande sua ideia para melhorar o DEATH SQUAD..." maxlength="260" required></textarea>
+        <button type="submit" class="btn-publicar" id="btnEnviarSugestao">Enviar Sugestão</button>
+      </form>
+      <div class="lista-sugestoes" id="listaSugestoes"></div>
+    </section>
+
+    <section id="equipe" class="pagina-menu secao-info">
+      <div class="barra-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar para o Início</button>
+      </div>
+      <h3 class="secao-titulo">Equipe & Staff</h3>
+      <div class="grid-equipe" id="gridEquipe"></div>
+    </section>
+
+    <section id="faq" class="pagina-menu secao-info">
+      <div class="barra-voltar">
+        <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar para o Início</button>
+      </div>
+      <h3 class="secao-titulo">FAQ Rápido</h3>
+      <div class="lista-faq" id="listaFaq"></div>
+    </section>
+  </main>
+
+  <!-- Modal de Login por Número + Nick -->
+  <div class="modal-overlay" id="modalLogin" onclick="fecharModalLogin(event)">
+    <div class="bloco-mc caixa-login" onclick="event.stopPropagation()">
+      <h3>Login do Jogador</h3>
+      <p>Digite seu número e seu nick exato (diferencia maiúsculas e minúsculas) cadastrado na base do servidor.</p>
+      <form id="formLogin">
+        <input type="text" id="loginNumero" placeholder="Seu número (ex: 86999998888)" required>
+        <input type="text" id="loginNick" placeholder="Seu nick exato (ex: Wallisson)" required>
+        <div class="login-erro" id="loginErro" aria-live="polite"></div>
+        <div class="login-acoes">
+          <button type="button" class="btn-filtro" onclick="fecharModalLogin(null, true)">Cancelar</button>
+          <button type="submit" class="btn-publicar" id="btnEntrarLogin">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Zoom da imagem -->
+  <div class="modal-overlay modal-zoom" id="modalZoom" onclick="fecharZoom(event)">
+    <button type="button" class="fechar-modal" onclick="fecharZoom(event, true)" aria-label="Fechar imagem">✕</button>
+    <img id="imagemZoom" src="" alt="Print ampliado">
+  </div>
+
+  <footer id="creditos">
+    <h3>DEATH SQUAD</h3>
+    <p>Criado em 2026</p>
+    <p>Desenvolvido por <strong>JOSUÉ JÚNIOR</strong></p>
+    <p>Todos os direitos reservados © 2026</p>
+  </footer>
+
+  <script>
+    const IP_SERVIDOR = 'plus-11.bedhosting.com.br:12016';
+    const URL_STATUS_BEDROCK = `https://api.mcsrvstat.us/bedrock/3/${IP_SERVIDOR}`;
+
+const DOWNLOADS_LOJA = [
+      {
+        categoria: 'Textura',
+        titulo: 'Textura Oficial DS',
+        descricao: 'Pacote visual exclusivo do servidor para melhorar a experiência no Bedrock.',
+        status: 'Em desenvolvimento',
+        link: ''
+      },
+      {
+        categoria: 'Addon',
+        titulo: 'Pack de Utilidades',
+        descricao: 'Recursos gratuitos feitos pela staff para facilitar o dia a dia no servidor.',
+        status: 'Em desenvolvimento',
+        link: ''
+      },
+      {
+        categoria: 'Textura',
+        titulo: 'UI Personalizada',
+        descricao: 'Interface temática do DEATH SQUAD para menus e inventário.',
+        status: 'Em desenvolvimento',
+        link: ''
+      },
+      {
+        categoria: 'Arquivo',
+        titulo: 'Em Breve',
+        descricao: 'Novo conteúdo gratuito do servidor em preparação.',
+        status: 'Em desenvolvimento',
+        link: ''
+      }
+    ];
+
+    const RANKING_TEMPORADA = [
+      { pos: '1º', nick: 'Wallisson', feito: 'Construções, redstone e suporte do servidor', pontos: '1.250 pts' },
+      { pos: '2º', nick: 'Destaque Tropa', feito: 'Farms comunitárias e participação em eventos', pontos: '980 pts' },
+      { pos: '3º', nick: 'Construtor', feito: 'Base principal e exploração da temporada', pontos: '810 pts' }
+    ];
+
+    const GALERIA_BASES = [
+      {
+        titulo: 'Base Principal da Tropa',
+        autor: 'Por Wallisson',
+        imagem: 'https://media.istockphoto.com/id/2163624833/pt/vetor/example-red-grunge-stamp.jpg?s=612x612&w=0&k=20&c=m25vfEAf0IoNUuRrApZPLRGtdC6kC41NTJ9skwF-Bls='
+      },
+      {
+        titulo: 'Centro & Conexões',
+        autor: 'Por Comunidade DEATH SQUAD',
+        imagem: 'https://media.istockphoto.com/id/2163624833/pt/vetor/example-red-grunge-stamp.jpg?s=612x612&w=0&k=20&c=m25vfEAf0IoNUuRrApZPLRGtdC6kC41NTJ9skwF-Bls='
+      }
+    ];
+
+    const EQUIPE_SERVIDOR = [
+      { cargo: 'Dev - Júnior', nome: 'Josué Júnior', bio: 'Administração do site Death Squad, manutenção e desenvolvimento do hub.' },
+      { cargo: 'ADM', nome: 'Wallisson Dias', bio: 'Dono, ADM geral e fundador.' }
+    ];
+
+    const PERGUNTAS_FAQ = [
+      {
+        pergunta: 'Qual versão do Minecraft é aceita?',
+        resposta: 'O servidor é focado no Minecraft Bedrock Edition usando o endereço plus-11.bedhosting.com.br e porta 12016.'
+      },
+      {
+        pergunta: 'Como entro no mural para postar prints?',
+        resposta: 'Abra o menu, clique em Login, informe seu número e nick exato cadastrado e envie sua publicação.'
+      },
+      {
+        pergunta: 'Como mando ideias para o servidor?',
+        resposta: 'Abra a aba Sugestões no menu e envie sua ideia diretamente pela página.'
+      }
+    ];
+
+    function marcarAbaAtiva(nomeAba) {
+      const linksMenu = document.querySelectorAll('.menu a[data-aba]');
+      linksMenu.forEach((lnk) => {
+        lnk.classList.toggle('ativo-aba', lnk.getAttribute('data-aba') === nomeAba);
+      });
+    }
+
+    function abrirAbaMenu(evento, nomeAba) {
+      if (evento) evento.preventDefault();
+      fecharMenu();
+
+      if (nomeAba === 'inicio') {
+        voltarInicio();
+        return;
+      }
+
+      const home = document.getElementById('homePrincipal');
+      const paginas = document.querySelectorAll('.pagina-menu');
+
+      if (home) home.style.display = 'none';
+
+      paginas.forEach((sec) => {
+        sec.classList.toggle('ativa', sec.id === nomeAba);
+      });
+
+      marcarAbaAtiva(nomeAba);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function voltarInicio() {
+      fecharMenu();
+      const home = document.getElementById('homePrincipal');
+      const paginas = document.querySelectorAll('.pagina-menu');
+
+      paginas.forEach((sec) => sec.classList.remove('ativa'));
+      if (home) home.style.display = 'block';
+      marcarAbaAtiva('inicio');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+function renderizarDownloads() {
+      const el = document.getElementById('gridDownloads');
+      if (!el) return;
+      el.innerHTML = '';
+
+      DOWNLOADS_LOJA.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bloco-mc download-card';
+
+        const topo = document.createElement('div');
+        topo.className = 'download-topo';
+
+        const cat = document.createElement('span');
+        cat.className = 'download-categoria';
+        cat.textContent = item.categoria;
+
+        const badge = document.createElement('span');
+        badge.className = 'badge-dev';
+        badge.textContent = item.status;
+
+        topo.appendChild(cat);
+        topo.appendChild(badge);
+
+        const titulo = document.createElement('div');
+        titulo.className = 'download-titulo';
+        titulo.textContent = item.titulo;
+
+        const desc = document.createElement('p');
+        desc.className = 'download-desc';
+        desc.textContent = item.descricao;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-baixar-card';
+        btn.textContent = '⬇ Baixar';
+        btn.addEventListener('click', () => {
+          if (item.link) {
+            window.open(item.link, '_blank', 'noopener,noreferrer');
+          } else {
+            alert(`"${item.titulo}" ainda está em desenvolvimento!`);
+          }
+        });
+
+        card.appendChild(topo);
+        card.appendChild(titulo);
+        card.appendChild(desc);
+        card.appendChild(btn);
+        el.appendChild(card);
+      });
+    }
+
+    function renderizarRanking() {
+      const el = document.getElementById('listaRanking');
+      if (!el) return;
+      el.innerHTML = '';
+
+      RANKING_TEMPORADA.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bloco-mc ranking-item';
+        card.innerHTML = `
+          <div class="ranking-esq">
+            <span class="ranking-pos">${item.pos}</span>
+            <div>
+              <div class="ranking-nome">${item.nick}</div>
+              <div class="ranking-feito">${item.feito}</div>
+            </div>
+          </div>
+          <div class="ranking-pontos">${item.pontos}</div>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    function renderizarGaleria() {
+      const el = document.getElementById('gridGaleria');
+      if (!el) return;
+      el.innerHTML = '';
+
+      GALERIA_BASES.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bloco-mc galeria-card';
+
+        const img = document.createElement('img');
+        img.className = 'galeria-thumb';
+        img.src = item.imagem;
+        img.alt = item.titulo;
+        img.loading = 'lazy';
+        img.addEventListener('click', () => abrirZoom(item.imagem, item.titulo));
+
+        const titulo = document.createElement('div');
+        titulo.className = 'galeria-titulo';
+        titulo.textContent = item.titulo;
+
+        const autor = document.createElement('div');
+        autor.className = 'galeria-autor';
+        autor.textContent = item.autor;
+
+        card.appendChild(img);
+        card.appendChild(titulo);
+        card.appendChild(autor);
+        el.appendChild(card);
+      });
+    }
+
+    function renderizarEquipe() {
+      const el = document.getElementById('gridEquipe');
+      if (!el) return;
+      el.innerHTML = '';
+
+      EQUIPE_SERVIDOR.forEach((membro) => {
+        const card = document.createElement('div');
+        card.className = 'bloco-mc membro-card';
+        card.innerHTML = `
+          <span class="membro-cargo">${membro.cargo}</span>
+          <div class="membro-nome">${membro.nome}</div>
+          <p class="membro-bio">${membro.bio}</p>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    function renderizarFaq() {
+      const el = document.getElementById('listaFaq');
+      if (!el) return;
+      el.innerHTML = '';
+
+      PERGUNTAS_FAQ.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bloco-mc faq-item';
+        card.innerHTML = `
+          <div class="faq-pergunta">${item.pergunta}</div>
+          <p class="faq-resposta">${item.resposta}</p>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    renderizarDownloads();
+    renderizarRanking();
+    renderizarGaleria();
+    renderizarEquipe();
+    renderizarFaq();
+
+    async function copiarTexto(texto, mensagemSucesso) {
+      const msg = document.getElementById('mensagem');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+        } else {
+          const campo = document.createElement('textarea');
+          campo.value = texto;
+          campo.style.position = 'fixed';
+          campo.style.opacity = '0';
+          document.body.appendChild(campo);
+          campo.select();
+          document.execCommand('copy');
+          campo.remove();
+        }
+        msg.textContent = '✓ ' + mensagemSucesso;
+      } catch (e) {
+        msg.textContent = 'Não foi possível copiar. Selecione manualmente.';
+      }
+    }
+
+    async function copiarIP() {
+      await copiarTexto(IP_SERVIDOR, 'IP e porta copiados com sucesso!');
+    }
+
+    function alternarGuiaConexao() {
+      const guia = document.getElementById('guiaConexao');
+      if (!guia) return;
+      const estaVisivel = guia.style.display !== 'none';
+      guia.style.display = estaVisivel ? 'none' : 'block';
+    }
+
+    function renderizarListaPlayers(playersObj, servidorOnline) {
+      const listaEl = document.getElementById('listaPlayersOnline');
+      if (!listaEl) return;
+      listaEl.innerHTML = '';
+
+      if (!servidorOnline || !playersObj || !Array.isArray(playersObj.list)) {
+        return;
+      }
+
+      const nomes = playersObj.list
+        .map((item) => (typeof item === 'string' ? item : (item && (item.name || item.nick)) || ''))
+        .map((n) => String(n).trim())
+        .filter(Boolean);
+
+      nomes.forEach((nick) => {
+        const tag = document.createElement('span');
+        tag.className = 'player-tag';
+        tag.textContent = nick;
+        listaEl.appendChild(tag);
+      });
+    }
+
+    function atualizarEstadoServidorUI(estado, textoStatus, textoJogadores, playersObj = null) {
+      const badge = document.getElementById('badgeStatusHeader');
+      const statusEl = document.getElementById('textoStatusHeader');
+      const jogadoresEl = document.getElementById('infoJogadores');
+
+      if (badge) {
+        badge.classList.remove('offline', 'indisponivel');
+        if (estado === 'offline') badge.classList.add('offline');
+        if (estado === 'indisponivel') badge.classList.add('indisponivel');
+      }
+      if (statusEl) statusEl.textContent = textoStatus;
+      if (jogadoresEl) jogadoresEl.textContent = textoJogadores;
+      renderizarListaPlayers(playersObj, estado === 'online');
+    }
+
+    async function verificarStatusServidor() {
+      atualizarEstadoServidorUI('verificando', 'Verificando...', 'Jogadores online: Verificando...');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+      try {
+        const resposta = await fetch(`${URL_STATUS_BEDROCK}?_=${Date.now()}`, {
+          signal: controller.signal,
+          cache: 'no-store'
+        });
+
+        if (!resposta.ok) {
+          throw new Error('Falha HTTP');
+        }
+
+        const dados = await resposta.json();
+
+        if (dados && dados.online === true) {
+          const onlineAtual = dados.players && typeof dados.players.online === 'number'
+            ? dados.players.online
+            : 0;
+          const maxJogadores = dados.players && typeof dados.players.max === 'number'
+            ? dados.players.max
+            : '?';
+
+          atualizarEstadoServidorUI(
+            'online',
+            `Servidor Online (${onlineAtual}/${maxJogadores})`,
+            `Jogadores online: ${onlineAtual} / ${maxJogadores}`,
+            dados.players
+          );
+        } else {
+          atualizarEstadoServidorUI(
+            'offline',
+            'Servidor Offline',
+            'Jogadores online: 0 (Servidor offline)'
+          );
+        }
+      } catch (err) {
+        atualizarEstadoServidorUI(
+          'offline',
+          'Servidor Offline',
+          'Jogadores online: 0 (Servidor offline)'
+        );
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    verificarStatusServidor();
+    setInterval(verificarStatusServidor, 30000);
+
+    function abrirZoom(src, alt) {
+      const modal = document.getElementById('modalZoom');
+      const img = document.getElementById('imagemZoom');
+      if (!modal || !img) return;
+      img.src = src;
+      img.alt = alt || 'Print ampliado';
+      modal.classList.add('aberto');
+    }
+
+    function fecharZoom(evento, forcar = false) {
+      const modal = document.getElementById('modalZoom');
+      if (!modal) return;
+      if (forcar || (evento && evento.target === modal)) {
+        modal.classList.remove('aberto');
+      }
+    }
+
+    function atualizarBotaoMenu(aberto) {
+      const btn = document.getElementById('btnMenu');
+      if (!btn) return;
+      btn.textContent = aberto ? '✕' : '☰';
+      btn.setAttribute('aria-expanded', String(aberto));
+      btn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    function abrirMenu() {
+      const menu = document.getElementById('menu');
+      const estaAberto = menu.classList.toggle('active');
+      atualizarBotaoMenu(estaAberto);
+    }
+
+    function fecharMenu() {
+      const menu = document.getElementById('menu');
+      menu.classList.remove('active');
+      atualizarBotaoMenu(false);
+    }
+
+    document.addEventListener('click', (evento) => {
+      const menu = document.getElementById('menu');
+      const btn = document.getElementById('btnMenu');
+      if (!menu || !btn || !menu.classList.contains('active')) return;
+
+      const clicouDentroDoMenu = menu.contains(evento.target);
+      const clicouNoBotao = btn.contains(evento.target);
+      if (!clicouDentroDoMenu && !clicouNoBotao) {
+        fecharMenu();
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      doc,
+      deleteDoc,
+      updateDoc,
+      increment,
+      query,
+      where,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyCLXcVMN0mzyS8rBLNHFWuKXQDgaGtIlgg',
+      authDomain: 'death-squad-mural.firebaseapp.com',
+      projectId: 'death-squad-mural',
+      storageBucket: 'death-squad-mural.firebasestorage.app',
+      messagingSenderId: '147155565120',
+      appId: '1:147155565120:web:d57f12ae59ed1e5253bda5'
+    };
+
+    const LIMITE_BYTES_WEBP = 1024 * 1024;
+    const LIMITE_BYTES_AVATAR = 200 * 1024;
+    const SKIN_PADRAO_STEVE = 'https://mc-heads.net/avatar/Steve/40';
+    const POSTS_POR_PAGINA = 10;
+
+    const ADMIN_NICK = 'Wallisson';
+    const ADMIN_NUMERO = '';
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const postsRef = collection(db, 'posts_deathsquad');
+    const jogadoresRef = collection(db, 'jogadores_autorizados');
+    const sugestoesRef = collection(db, 'sugestoes_deathsquad');
+    const galeriaRef = collection(db, 'galeria_deathsquad');
+
+    const formPost = document.getElementById('formPost');
+    const listaPosts = document.getElementById('listaPosts');
+    const paginacaoMural = document.getElementById('paginacaoMural');
+    const btnPublicar = formPost.querySelector('button[type="submit"]');
+    const filtroNickInput = document.getElementById('filtroNick');
+    const btnFiltroFotos = document.getElementById('btnFiltroFotos');
+    const avisoLoginMural = document.getElementById('avisoLoginMural');
+    const btnMenuLogin = document.getElementById('btnMenuLogin');
+    const usuarioConectadoHeader = document.getElementById('usuarioConectadoHeader');
+    const skinConectadoHeader = document.getElementById('skinConectadoHeader');
+    const nickConectadoHeader = document.getElementById('nickConectadoHeader');
+    const modalLogin = document.getElementById('modalLogin');
+    const formLogin = document.getElementById('formLogin');
+    const loginErro = document.getElementById('loginErro');
+    const btnEntrarLogin = document.getElementById('btnEntrarLogin');
+    const nickInput = document.getElementById('nickJogador');
+
+    const formSugestao = document.getElementById('formSugestao');
+    const categoriaSugestao = document.getElementById('categoriaSugestao');
+    const textoSugestao = document.getElementById('textoSugestao');
+    const btnEnviarSugestao = document.getElementById('btnEnviarSugestao');
+    const listaSugestoes = document.getElementById('listaSugestoes');
+    const avisoLoginGaleria = document.getElementById('avisoLoginGaleria');
+    const formGaleria = document.getElementById('formGaleria');
+    const tituloFotoGaleria = document.getElementById('tituloFotoGaleria');
+    const arquivoFotoGaleria = document.getElementById('arquivoFotoGaleria');
+    const btnEnviarGaleria = document.getElementById('btnEnviarGaleria');
+    const gridGaleriaEl = document.getElementById('gridGaleria');
+
+    const CHAVE_SESSAO = 'ds_jogador_logado';
+    let jogadorLogado = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || 'null');
+
+    let todosOsPosts = [];
+    let apenasComFoto = false;
+    let limiteVisivelPosts = POSTS_POR_PAGINA;
+    const postsComentariosAbertos = new Set();
+    const unsubComentarios = new Map();
+    const galeriaComentariosAbertos = new Set();
+    const unsubGaleriaComentarios = new Map();
+    const mapaSkinsPorNick = new Map();
+    const mapaAdmsPorNick = new Map();
+
+    function apenasDigitos(valor) {
+      return String(valor || '').replace(/\D/g, '');
+    }
+
+    function obterUrlAvatarJogador(nick, avatarDireto = '') {
+      if (avatarDireto) return avatarDireto;
+      const salvoNoMapa = mapaSkinsPorNick.get(String(nick || '').trim());
+      return salvoNoMapa || SKIN_PADRAO_STEVE;
+    }
+
+    function jaCurtiuPost(postId) {
+      return localStorage.getItem('ds_curtiu_' + postId) === '1';
+    }
+
+    function marcarCurtidaPost(postId, curtiu) {
+      if (curtiu) {
+        localStorage.setItem('ds_curtiu_' + postId, '1');
+      } else {
+        localStorage.removeItem('ds_curtiu_' + postId);
+      }
+    }
+
+    function podeExcluirPost(post) {
+      if (!jogadorLogado || !jogadorLogado.nick) return false;
+      const ehAutor = jogadorLogado.nick === (post.nick || '');
+      const ehAdminPorNick = ADMIN_NICK && jogadorLogado.nick === ADMIN_NICK;
+      const ehAdminPorNumero = ADMIN_NUMERO && apenasDigitos(jogadorLogado.numero) === apenasDigitos(ADMIN_NUMERO);
+      return Boolean(ehAutor || ehAdminPorNick || ehAdminPorNumero);
+    }
+
+    function atualizarBadgeHeaderConectado(avatarUrl, nick) {
+      if (!usuarioConectadoHeader || !skinConectadoHeader || !nickConectadoHeader) return;
+
+      if (jogadorLogado && nick) {
+        usuarioConectadoHeader.classList.add('visivel');
+        const ehAdmTopo = mapaAdmsPorNick.get(nick) === true || (jogadorLogado && jogadorLogado.ADM === true);
+        nickConectadoHeader.innerHTML = ehAdmTopo
+          ? `${nick} <span class="tag-adm">ADM</span>`
+          : nick;
+        skinConectadoHeader.alt = 'Skin de ' + nick;
+        skinConectadoHeader.onerror = () => {
+          skinConectadoHeader.src = SKIN_PADRAO_STEVE;
+        };
+        skinConectadoHeader.src = avatarUrl || SKIN_PADRAO_STEVE;
+        usuarioConectadoHeader.onclick = () => {
+          window.fecharMenu();
+          window.voltarInicio();
+          document.getElementById('publicacoes')?.scrollIntoView({ behavior: 'smooth' });
+        };
+      } else {
+        usuarioConectadoHeader.classList.remove('visivel');
+        nickConectadoHeader.textContent = '';
+        skinConectadoHeader.src = SKIN_PADRAO_STEVE;
+        usuarioConectadoHeader.onclick = null;
+      }
+    }
+
+    function atualizarEstadoLoginUI() {
+      if (jogadorLogado && jogadorLogado.nick) {
+        formPost.style.display = 'flex';
+        if (avisoLoginGaleria) avisoLoginGaleria.style.display = 'none';
+        if (formGaleria) formGaleria.style.display = 'flex';
+        const avatarAtual = obterUrlAvatarJogador(jogadorLogado.nick, jogadorLogado.avatarUrl || '');
+        const temSkinPropria = Boolean(jogadorLogado.avatarUrl || mapaSkinsPorNick.get(jogadorLogado.nick));
+
+        atualizarBadgeHeaderConectado(avatarAtual, jogadorLogado.nick);
+
+        avisoLoginMural.innerHTML = `
+          <div class="aviso-login-topo">
+            <p>Logado como <strong>${jogadorLogado.nick}</strong>.</p>
+            <button type="button" class="btn-filtro" id="btnSairLogin">Sair</button>
+          </div>
+          <div class="perfil-skin-box">
+            <div class="perfil-skin-preview">
+              <img class="avatar-skin" id="previewSkinLogado" src="${avatarAtual}" alt="Sua skin">
+              <span>${temSkinPropria ? 'Sua skin personalizada' : 'Usando skin padrão (Steve)'}</span>
+            </div>
+            <div class="perfil-skin-acoes">
+              <input type="file" id="inputSkinJogador" accept="image/*" style="display: none;">
+              <button type="button" class="btn-filtro ativo" id="btnEscolherSkin">
+                ${temSkinPropria ? 'Trocar Skin (opcional)' : 'Enviar Minha Skin (opcional)'}
+              </button>
+              ${temSkinPropria ? '<button type="button" class="btn-filtro" id="btnRemoverSkin">Usar Steve</button>' : ''}
+            </div>
+            <div class="status-skin-msg" id="statusSkinMsg"></div>
+          </div>
+        `;
+
+        const previewImg = document.getElementById('previewSkinLogado');
+        previewImg?.addEventListener('error', () => {
+          previewImg.src = SKIN_PADRAO_STEVE;
+        }, { once: true });
+
+        const inputSkin = document.getElementById('inputSkinJogador');
+        const btnEscolherSkin = document.getElementById('btnEscolherSkin');
+        const btnRemoverSkin = document.getElementById('btnRemoverSkin');
+        const statusSkinMsg = document.getElementById('statusSkinMsg');
+
+        btnEscolherSkin?.addEventListener('click', () => inputSkin?.click());
+
+        inputSkin?.addEventListener('change', async (ev) => {
+          const arquivo = ev.target.files?.[0];
+          if (!arquivo) return;
+
+          btnEscolherSkin.disabled = true;
+          btnEscolherSkin.textContent = 'Enviando skin...';
+          if (statusSkinMsg) statusSkinMsg.textContent = 'Comprimindo e salvando sua skin...';
+
+          try {
+            const avatarWebP = await comprimirImagemWebP(arquivo, LIMITE_BYTES_AVATAR, [256, 192, 128]);
+            const urlAvatar = await enviarImagemParaImgBB(avatarWebP);
+
+            if (jogadorLogado.docId) {
+              await updateDoc(doc(db, 'jogadores_autorizados', jogadorLogado.docId), {
+                avatarUrl: urlAvatar
+              });
+            }
+
+            jogadorLogado.avatarUrl = urlAvatar;
+            mapaSkinsPorNick.set(jogadorLogado.nick, urlAvatar);
+            localStorage.setItem(CHAVE_SESSAO, JSON.stringify(jogadorLogado));
+            atualizarEstadoLoginUI();
+            aplicarFiltrosERenderizar();
+          } catch (err) {
+            console.error('Erro ao salvar skin:', err);
+            if (statusSkinMsg) {
+              statusSkinMsg.textContent = err.message || 'Não foi possível salvar a skin agora.';
+            }
+            btnEscolherSkin.disabled = false;
+            btnEscolherSkin.textContent = 'Enviar Minha Skin (opcional)';
+          }
+        });
+
+        btnRemoverSkin?.addEventListener('click', async () => {
+          btnRemoverSkin.disabled = true;
+          try {
+            if (jogadorLogado.docId) {
+              await updateDoc(doc(db, 'jogadores_autorizados', jogadorLogado.docId), {
+                avatarUrl: ''
+              });
+            }
+            jogadorLogado.avatarUrl = '';
+            mapaSkinsPorNick.delete(jogadorLogado.nick);
+            localStorage.setItem(CHAVE_SESSAO, JSON.stringify(jogadorLogado));
+            atualizarEstadoLoginUI();
+            aplicarFiltrosERenderizar();
+          } catch (err) {
+            console.error('Erro ao remover skin:', err);
+            btnRemoverSkin.disabled = false;
+          }
+        });
+
+        document.getElementById('btnSairLogin')?.addEventListener('click', () => {
+          localStorage.removeItem(CHAVE_SESSAO);
+          jogadorLogado = null;
+          atualizarEstadoLoginUI();
+          aplicarFiltrosERenderizar();
+        });
+
+        btnMenuLogin.textContent = jogadorLogado.nick;
+        btnMenuLogin.classList.add('logado');
+        btnMenuLogin.onclick = () => {
+          window.fecharMenu();
+          window.voltarInicio();
+          document.getElementById('publicacoes').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        nickInput.value = jogadorLogado.nick;
+      } else {
+        formPost.style.display = 'none';
+        if (avisoLoginGaleria) avisoLoginGaleria.style.display = 'flex';
+        if (formGaleria) formGaleria.style.display = 'none';
+        atualizarBadgeHeaderConectado('', '');
+        avisoLoginMural.innerHTML = `
+          <div class="aviso-login-topo">
+            <p>Para publicar no mural, entre com seu <strong>Número</strong> e seu <strong>Nick</strong> cadastrado.</p>
+            <button type="button" class="btn-filtro ativo" id="btnAbrirLoginMural">Fazer Login</button>
+          </div>
+        `;
+        document.getElementById('btnAbrirLoginMural')?.addEventListener('click', () => window.abrirModalLogin());
+
+        btnMenuLogin.textContent = 'Login';
+        btnMenuLogin.classList.remove('logado');
+        btnMenuLogin.onclick = () => {
+          window.fecharMenu();
+          window.abrirModalLogin();
+        };
+      }
+    }
+
+    window.abrirModalLogin = () => {
+      loginErro.textContent = '';
+      formLogin.reset();
+      modalLogin.classList.add('aberto');
+    };
+
+    window.fecharModalLogin = (evento, forcar = false) => {
+      if (forcar || (evento && evento.target === modalLogin)) {
+        modalLogin.classList.remove('aberto');
+      }
+    };
+
+    formLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErro.textContent = '';
+
+      const numeroLimpo = apenasDigitos(document.getElementById('loginNumero').value);
+      const nickDigitado = document.getElementById('loginNick').value.trim();
+
+      if (!numeroLimpo || !nickDigitado) {
+        loginErro.textContent = 'Preencha número e nick.';
+        return;
+      }
+
+      btnEntrarLogin.disabled = true;
+      btnEntrarLogin.textContent = 'Verificando...';
+
+      try {
+        const snap = await getDocs(query(jogadoresRef, where('numero', '==', numeroLimpo)));
+        let encontrado = null;
+
+        snap.forEach((docSnap) => {
+          const dados = docSnap.data();
+          const nickBanco = typeof dados.nick === 'string' ? dados.nick.trim() : '';
+          if (nickBanco === nickDigitado) {
+            encontrado = {
+              docId: docSnap.id,
+              numero: numeroLimpo,
+              nick: nickBanco,
+              avatarUrl: typeof dados.avatarUrl === 'string' ? dados.avatarUrl.trim() : ''
+            };
+          }
+        });
+
+        if (!encontrado) {
+          loginErro.textContent = 'Número ou nick incorreto (verifique maiúsculas e minúsculas).';
+          return;
+        }
+
+        if (encontrado.avatarUrl) {
+          mapaSkinsPorNick.set(encontrado.nick, encontrado.avatarUrl);
+        }
+
+        jogadorLogado = encontrado;
+        localStorage.setItem(CHAVE_SESSAO, JSON.stringify(jogadorLogado));
+        atualizarEstadoLoginUI();
+        aplicarFiltrosERenderizar();
+        window.fecharModalLogin(null, true);
+      } catch (err) {
+        console.error(err);
+        loginErro.textContent = 'Erro ao consultar a base de dados.';
+      } finally {
+        btnEntrarLogin.disabled = false;
+        btnEntrarLogin.textContent = 'Entrar';
+      }
+    });
+
+    function estimarBytesBase64(dataUrl) {
+      const base64 = String(dataUrl).split(',')[1] || '';
+      const padding = (base64.match(/=*$/) || [''])[0].length;
+      return Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+    }
+
+    function comprimirImagemWebP(arquivo, maxBytes = LIMITE_BYTES_WEBP, etapasLargura = [1280, 1024, 800, 640]) {
+      return new Promise((resolve, reject) => {
+        const leitor = new FileReader();
+        leitor.onload = (evento) => {
+          const img = new Image();
+          img.onload = () => {
+            const qualidades = [0.78, 0.68, 0.58, 0.48];
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            for (const larguraAlvo of etapasLargura) {
+              const escala = Math.min(1, larguraAlvo / img.width);
+              canvas.width = Math.max(1, Math.round(img.width * escala));
+              canvas.height = Math.max(1, Math.round(img.height * escala));
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+              for (const q of qualidades) {
+                const webpDataUrl = canvas.toDataURL('image/webp', q);
+                if (estimarBytesBase64(webpDataUrl) <= maxBytes) {
+                  resolve(webpDataUrl);
+                  return;
+                }
+              }
+            }
+
+            reject(new Error('Não foi possível comprimir a imagem abaixo do limite mantendo nitidez. Escolha uma imagem menor.'));
+          };
+          img.onerror = () => reject(new Error('Arquivo de imagem inválido.'));
+          img.src = evento.target.result;
+        };
+        leitor.onerror = () => reject(new Error('Erro ao ler a imagem selecionada.'));
+        leitor.readAsDataURL(arquivo);
+      });
+    }
+
+    async function enviarImagemParaImgBB(dataUrlWebP) {
+      const resposta = await fetch('/api/upload-imgbb', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ image: dataUrlWebP })
+      });
+
+      const dados = await resposta.json().catch(() => ({}));
+      if (!resposta.ok || !dados.url) {
+        throw new Error(dados.erro || 'Não foi possível enviar a imagem.');
+      }
+
+      return dados.url;
+    }
+
+    function obterTimestampMillis(post) {
+      if (post.criadoEm && typeof post.criadoEm.toMillis === 'function') {
+        return post.criadoEm.toMillis();
+      }
+      if (post.criadoEmLocal) {
+        return Number(post.criadoEmLocal);
+      }
+      return 0;
+    }
+
+    function aplicarFiltrosERenderizar() {
+      const termoNick = (filtroNickInput?.value || '').trim().toLowerCase();
+
+      const ordenados = [...todosOsPosts].sort(
+        (a, b) => obterTimestampMillis(b.data) - obterTimestampMillis(a.data)
+      );
+
+      const filtrados = ordenados.filter((item) => {
+        const post = item.data;
+        const bateNick = !termoNick || (post.nick || '').toLowerCase().includes(termoNick);
+        const bateFoto = !apenasComFoto || Boolean(post.foto);
+        return bateNick && bateFoto;
+      });
+
+      const fatiados = filtrados.slice(0, limiteVisivelPosts);
+      renderizarPosts(fatiados, filtrados.length > fatiados.length);
+    }
+
+    function ouvirComentarios(postId, containerLista) {
+      if (unsubComentarios.has(postId)) {
+        unsubComentarios.get(postId)();
+      }
+
+      const comentariosRef = collection(db, 'posts_deathsquad', postId, 'comentarios');
+      const qComent = query(comentariosRef, orderBy('criadoEm', 'asc'));
+
+      const unsub = onSnapshot(qComent, (snap) => {
+        containerLista.innerHTML = '';
+        if (snap.empty) {
+          containerLista.innerHTML = '<p style="color:#888; font-size:12px;">Nenhum comentário ainda. Seja o primeiro!</p>';
+          return;
+        }
+
+        snap.forEach((cDoc) => {
+          const c = cDoc.data();
+          const item = document.createElement('div');
+          item.className = 'comentario-item';
+
+          const topo = document.createElement('div');
+          topo.className = 'comentario-topo';
+
+          const autor = document.createElement('span');
+          autor.textContent = c.autor || 'Jogador';
+
+          const hora = document.createElement('span');
+          hora.className = 'comentario-hora';
+          hora.textContent = c.dataTexto || 'Agora';
+
+          const texto = document.createElement('p');
+          texto.className = 'comentario-texto';
+          texto.textContent = c.texto || '';
+
+          topo.appendChild(autor);
+          topo.appendChild(hora);
+          item.appendChild(topo);
+          item.appendChild(texto);
+          containerLista.appendChild(item);
+        });
+      });
+
+      unsubComentarios.set(postId, unsub);
+    }
+
+    function renderizarPosts(itens, temMaisPosts = false) {
+      listaPosts.innerHTML = '';
+      paginacaoMural.innerHTML = '';
+
+      if (!itens.length) {
+        listaPosts.innerHTML = '<p style="color:#aaa; text-align:center; padding:16px;">Nenhuma publicação encontrada para esse filtro.</p>';
+        return;
+      }
+
+      itens.forEach(({ id, data: post }) => {
+        const card = document.createElement('article');
+        card.className = 'post-item bloco-mc';
+
+        const topo = document.createElement('div');
+        topo.className = 'post-cabecalho';
+
+        const autorInfo = document.createElement('div');
+        autorInfo.className = 'post-autor-info';
+
+        const nickSeguro = (post.nick || 'Jogador').trim() || 'Jogador';
+        const avatar = document.createElement('img');
+        avatar.className = 'avatar-skin';
+        avatar.src = obterUrlAvatarJogador(nickSeguro, post.avatarUrl || '');
+        avatar.alt = 'Skin de ' + nickSeguro;
+        avatar.loading = 'lazy';
+        avatar.addEventListener('error', () => {
+          avatar.src = SKIN_PADRAO_STEVE;
+        }, { once: true });
+
+        const autor = document.createElement('span');
+        const ehAdmPost = mapaAdmsPorNick.get(nickSeguro) === true;
+        autor.innerHTML = ehAdmPost
+          ? `${nickSeguro} <span class="tag-adm">ADM</span>`
+          : nickSeguro;
+
+        const hora = document.createElement('span');
+        hora.className = 'post-hora';
+        hora.textContent = post.dataTexto || 'Agora';
+
+        const texto = document.createElement('p');
+        texto.className = 'post-texto';
+        texto.textContent = post.texto || '';
+
+        autorInfo.appendChild(avatar);
+        autorInfo.appendChild(autor);
+        topo.appendChild(autorInfo);
+        topo.appendChild(hora);
+        card.appendChild(topo);
+        card.appendChild(texto);
+
+        if (post.foto) {
+          const img = document.createElement('img');
+          img.className = 'post-imagem';
+          img.src = post.foto;
+          img.alt = 'Print enviado por ' + nickSeguro;
+          img.addEventListener('click', () => abrirZoom(post.foto, img.alt));
+          card.appendChild(img);
+        }
+
+        const rodape = document.createElement('div');
+        rodape.className = 'post-rodape';
+
+        const jaCurtiu = jaCurtiuPost(id);
+        const curtidas = Math.max(0, post.curtidas || 0);
+
+        const btnCurtir = document.createElement('button');
+        btnCurtir.type = 'button';
+        btnCurtir.className = 'btn-acao-post' + (jaCurtiu ? ' curtido' : '');
+        btnCurtir.textContent = `${jaCurtiu ? '♥' : '♡'} ${curtidas}`;
+        btnCurtir.addEventListener('click', async () => {
+          const vaiCurtir = !jaCurtiuPost(id);
+          marcarCurtidaPost(id, vaiCurtir);
+          try {
+            await updateDoc(doc(db, 'posts_deathsquad', id), {
+              curtidas: increment(vaiCurtir ? 1 : -1)
+            });
+          } catch (err) {
+            console.error('Erro ao curtir:', err);
+          }
+        });
+
+        const btnGG = document.createElement('button');
+        btnGG.type = 'button';
+        btnGG.className = 'btn-acao-post';
+        btnGG.textContent = '⚡ GG';
+        btnGG.addEventListener('click', async () => {
+          try {
+            await updateDoc(doc(db, 'posts_deathsquad', id), {
+              curtidas: increment(1)
+            });
+          } catch (err) {
+            console.error('Erro ao enviar GG:', err);
+          }
+        });
+
+        const areaComentarios = document.createElement('div');
+        areaComentarios.className = 'area-comentarios' + (postsComentariosAbertos.has(id) ? ' aberta' : '');
+
+        const listaComent = document.createElement('div');
+        listaComent.className = 'lista-comentarios';
+
+        const formComent = document.createElement('form');
+        formComent.className = 'form-comentario';
+        formComent.innerHTML = `
+          <input type="text" placeholder="Escreva um comentário..." maxlength="180" required>
+          <button type="submit">Comentar</button>
+        `;
+
+        formComent.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const inputC = formComent.querySelector('input');
+          const textoC = inputC.value.trim();
+          if (!textoC) return;
+
+          const nomeAutor = jogadorLogado && jogadorLogado.nick
+            ? jogadorLogado.nick
+            : 'Visitante';
+
+          try {
+            await addDoc(collection(db, 'posts_deathsquad', id, 'comentarios'), {
+              autor: nomeAutor,
+              texto: textoC,
+              dataTexto: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+              criadoEm: serverTimestamp()
+            });
+            inputC.value = '';
+          } catch (err) {
+            console.error('Erro ao comentar:', err);
+          }
+        });
+
+        areaComentarios.appendChild(listaComent);
+        areaComentarios.appendChild(formComent);
+
+        const btnComentarios = document.createElement('button');
+        btnComentarios.type = 'button';
+        btnComentarios.className = 'btn-acao-post';
+        btnComentarios.textContent = '💬 Comentários';
+        btnComentarios.addEventListener('click', () => {
+          const agoraAberta = areaComentarios.classList.toggle('aberta');
+          if (agoraAberta) {
+            postsComentariosAbertos.add(id);
+            ouvirComentarios(id, listaComent);
+          } else {
+            postsComentariosAbertos.delete(id);
+            if (unsubComentarios.has(id)) {
+              unsubComentarios.get(id)();
+              unsubComentarios.delete(id);
+            }
+          }
+        });
+
+        if (postsComentariosAbertos.has(id)) {
+          ouvirComentarios(id, listaComent);
+        }
+
+        rodape.appendChild(btnCurtir);
+        rodape.appendChild(btnGG);
+        rodape.appendChild(btnComentarios);
+
+        if (podeExcluirPost(post)) {
+          const btnExcluir = document.createElement('button');
+          btnExcluir.type = 'button';
+          btnExcluir.className = 'btn-acao-post btn-excluir-post';
+          btnExcluir.textContent = '🗑 Excluir';
+          btnExcluir.addEventListener('click', async () => {
+            const confirmar = confirm('Deseja realmente apagar esta publicação do mural?');
+            if (!confirmar) return;
+            try {
+              await deleteDoc(doc(db, 'posts_deathsquad', id));
+            } catch (err) {
+              console.error('Erro ao excluir post:', err);
+              alert('Não foi possível excluir a publicação.');
+            }
+          });
+          rodape.appendChild(btnExcluir);
+        }
+
+        card.appendChild(rodape);
+        card.appendChild(areaComentarios);
+
+        listaPosts.appendChild(card);
+      });
+
+      if (temMaisPosts) {
+        const btnCarregarMais = document.createElement('button');
+        btnCarregarMais.type = 'button';
+        btnCarregarMais.className = 'botao-secundario';
+        btnCarregarMais.textContent = 'Carregar mais posts';
+        btnCarregarMais.addEventListener('click', () => {
+          limiteVisivelPosts += POSTS_POR_PAGINA;
+          aplicarFiltrosERenderizar();
+        });
+        paginacaoMural.appendChild(btnCarregarMais);
+      }
+    }
+
+    function normalizarStatusSugestao(status) {
+      const s = String(status || '').trim();
+      if (s === 'Aprovada') return 'Aprovada';
+      if (s === 'Reprovada') return 'Reprovada';
+      return 'Em análise';
+    }
+
+    function classeStatusSugestao(statusNormalizado) {
+      if (statusNormalizado === 'Aprovada') return 'aprovada';
+      if (statusNormalizado === 'Reprovada') return 'reprovada';
+      return 'em-analise';
+    }
+
+    function renderizarSugestoes(lista) {
+      if (!listaSugestoes) return;
+      listaSugestoes.innerHTML = '';
+
+      if (!lista.length) {
+        listaSugestoes.innerHTML = '<p style="color:#aaa; font-size:13px;">Nenhuma sugestão enviada ainda.</p>';
+        return;
+      }
+
+      const usuarioAtualEhAdm = Boolean(
+        jogadorLogado &&
+        jogadorLogado.nick &&
+        (mapaAdmsPorNick.get(jogadorLogado.nick) === true || jogadorLogado.ADM === true)
+      );
+
+      const opcoesStatus = ['Em análise', 'Aprovada', 'Reprovada'];
+
+      lista.slice(0, 15).forEach(({ id, data: s }) => {
+        const statusAtual = normalizarStatusSugestao(s.status);
+        const autorEhAdm = mapaAdmsPorNick.get(s.autor) === true;
+
+        const card = document.createElement('div');
+        card.className = 'bloco-mc sugestao-item';
+
+        const topo = document.createElement('div');
+        topo.className = 'sugestao-topo';
+
+        const autorSpan = document.createElement('span');
+        autorSpan.innerHTML = `${s.autor || 'Jogador'}${autorEhAdm ? ' <span class="tag-adm">ADM</span>' : ''} • ${s.categoria || 'Geral'}`;
+
+        const horaSpan = document.createElement('span');
+        horaSpan.className = 'post-hora';
+        horaSpan.textContent = s.dataTexto || '';
+
+        topo.appendChild(autorSpan);
+        topo.appendChild(horaSpan);
+
+        const textoP = document.createElement('p');
+        textoP.className = 'sugestao-texto';
+        textoP.textContent = s.texto || '';
+
+        const rodape = document.createElement('div');
+        rodape.className = 'sugestao-rodape';
+
+        const badge = document.createElement('span');
+        badge.className = `badge-status-sugestao ${classeStatusSugestao(statusAtual)}`;
+        badge.textContent = statusAtual;
+        rodape.appendChild(badge);
+
+        if (usuarioAtualEhAdm && id) {
+          const acoesAdm = document.createElement('div');
+          acoesAdm.className = 'adm-acoes-sugestao';
+
+          opcoesStatus.forEach((opcao) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-status-adm' + (statusAtual === opcao ? ' ativo' : '');
+            btn.textContent = opcao;
+            btn.addEventListener('click', async () => {
+              btn.disabled = true;
+              try {
+                await updateDoc(doc(db, 'sugestoes_deathsquad', id), {
+                  status: opcao
+                });
+              } catch (err) {
+                console.error('Erro ao atualizar status da sugestão:', err);
+                alert('Não foi possível atualizar o status da sugestão.');
+                btn.disabled = false;
+              }
+            });
+            acoesAdm.appendChild(btn);
+          });
+
+          rodape.appendChild(acoesAdm);
+        }
+
+        card.appendChild(topo);
+        card.appendChild(textoP);
+        card.appendChild(rodape);
+        listaSugestoes.appendChild(card);
+      });
+    }
+
+    formSugestao?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!jogadorLogado || !jogadorLogado.nick) {
+        window.abrirModalLogin();
+        return;
+      }
+
+      const texto = textoSugestao.value.trim();
+      if (!texto) return;
+
+      btnEnviarSugestao.disabled = true;
+      btnEnviarSugestao.textContent = 'Enviando...';
+
+      try {
+        await addDoc(sugestoesRef, {
+          autor: jogadorLogado.nick,
+          categoria: categoriaSugestao.value,
+          texto,
+          status: 'Em análise',
+          dataTexto: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+          criadoEmLocal: Date.now(),
+          criadoEm: serverTimestamp()
+        });
+        textoSugestao.value = '';
+      } catch (err) {
+        console.error('Erro ao enviar sugestão:', err);
+        alert('Não foi possível enviar a sugestão agora.');
+      } finally {
+        btnEnviarSugestao.disabled = false;
+        btnEnviarSugestao.textContent = 'Enviar Sugestão';
+      }
+    });
+
+function podeExcluirFotoGaleria(item) {
+      if (!jogadorLogado || !jogadorLogado.nick) return false;
+      const ehAutor = jogadorLogado.nick === (item.autor || '');
+      const ehAdm = mapaAdmsPorNick.get(jogadorLogado.nick) === true || jogadorLogado.ADM === true;
+      return Boolean(ehAutor || ehAdm);
+    }
+
+    function ouvirComentariosGaleria(fotoId, containerLista) {
+      if (unsubGaleriaComentarios.has(fotoId)) {
+        unsubGaleriaComentarios.get(fotoId)();
+      }
+
+      const comentRef = collection(db, 'galeria_deathsquad', fotoId, 'comentarios');
+      const qComent = query(comentRef, orderBy('criadoEm', 'asc'));
+
+      const unsub = onSnapshot(qComent, (snap) => {
+        containerLista.innerHTML = '';
+        if (snap.empty) {
+          containerLista.innerHTML = '<p style="color:#888; font-size:12px;">Nenhum comentário ainda. Seja o primeiro!</p>';
+          return;
+        }
+
+        snap.forEach((cDoc) => {
+          const c = cDoc.data();
+          const itemComent = document.createElement('div');
+          itemComent.className = 'comentario-item';
+
+          const topo = document.createElement('div');
+          topo.className = 'comentario-topo';
+
+          const autor = document.createElement('span');
+          autor.textContent = c.autor || 'Jogador';
+
+          const hora = document.createElement('span');
+          hora.className = 'comentario-hora';
+          hora.textContent = c.dataTexto || 'Agora';
+
+          const texto = document.createElement('p');
+          texto.className = 'comentario-texto';
+          texto.textContent = c.texto || '';
+
+          topo.appendChild(autor);
+          topo.appendChild(hora);
+          itemComent.appendChild(topo);
+          itemComent.appendChild(texto);
+          containerLista.appendChild(itemComent);
+        });
+      });
+
+      unsubGaleriaComentarios.set(fotoId, unsub);
+    }
+
+    function renderizarGaleriaFirebase(itens) {
+      if (!gridGaleriaEl) return;
+      gridGaleriaEl.innerHTML = '';
+
+      if (!itens.length) {
+        gridGaleriaEl.innerHTML = '<p style="color:#aaa; text-align:center; padding:16px; grid-column: 1 / -1;">Nenhuma foto enviada para a galeria ainda.</p>';
+        return;
+      }
+
+      itens.forEach(({ id, data: item }) => {
+        const card = document.createElement('div');
+        card.className = 'bloco-mc galeria-card';
+
+        const img = document.createElement('img');
+        img.className = 'galeria-thumb';
+        img.src = item.imagem;
+        img.alt = item.titulo || 'Foto da galeria';
+        img.loading = 'lazy';
+        img.addEventListener('click', () => window.abrirZoom(item.imagem, img.alt));
+
+        const titulo = document.createElement('div');
+        titulo.className = 'galeria-titulo';
+        titulo.textContent = item.titulo || 'Sem título';
+
+        const autor = document.createElement('div');
+        autor.className = 'galeria-autor';
+        autor.textContent = `Por ${item.autor || 'Jogador'}${item.dataTexto ? ' • ' + item.dataTexto : ''}`;
+
+        const rodape = document.createElement('div');
+        rodape.className = 'galeria-rodape';
+
+        const chaveCurtida = 'ds_curtiu_galeria_' + id;
+        const jaCurtiu = localStorage.getItem(chaveCurtida) === '1';
+        const curtidas = Math.max(0, item.curtidas || 0);
+
+        const btnCurtir = document.createElement('button');
+        btnCurtir.type = 'button';
+        btnCurtir.className = 'btn-acao-post' + (jaCurtiu ? ' curtido' : '');
+        btnCurtir.textContent = `${jaCurtiu ? '♥' : '♡'} ${curtidas}`;
+        btnCurtir.addEventListener('click', async () => {
+          const vaiCurtir = localStorage.getItem(chaveCurtida) !== '1';
+          if (vaiCurtir) {
+            localStorage.setItem(chaveCurtida, '1');
+          } else {
+            localStorage.removeItem(chaveCurtida);
+          }
+          try {
+            await updateDoc(doc(db, 'galeria_deathsquad', id), {
+              curtidas: increment(vaiCurtir ? 1 : -1)
+            });
+          } catch (err) {
+            console.error('Erro ao curtir foto da galeria:', err);
+          }
+        });
+
+        const areaComentarios = document.createElement('div');
+        areaComentarios.className = 'area-comentarios' + (galeriaComentariosAbertos.has(id) ? ' aberta' : '');
+
+        const listaComent = document.createElement('div');
+        listaComent.className = 'lista-comentarios';
+
+        const formComent = document.createElement('form');
+        formComent.className = 'form-comentario';
+        formComent.innerHTML = `
+          <input type="text" placeholder="Escreva um comentário..." maxlength="180" required>
+          <button type="submit">Comentar</button>
+        `;
+
+        formComent.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const inputC = formComent.querySelector('input');
+          const textoC = inputC.value.trim();
+          if (!textoC) return;
+
+          const nomeAutor = jogadorLogado && jogadorLogado.nick
+            ? jogadorLogado.nick
+            : 'Visitante';
+
+          try {
+            await addDoc(collection(db, 'galeria_deathsquad', id, 'comentarios'), {
+              autor: nomeAutor,
+              texto: textoC,
+              dataTexto: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+              criadoEm: serverTimestamp()
+            });
+            inputC.value = '';
+          } catch (err) {
+            console.error('Erro ao comentar na galeria:', err);
+          }
+        });
+
+        areaComentarios.appendChild(listaComent);
+        areaComentarios.appendChild(formComent);
+
+        const btnComentarios = document.createElement('button');
+        btnComentarios.type = 'button';
+        btnComentarios.className = 'btn-acao-post';
+        btnComentarios.textContent = '💬 Comentários';
+        btnComentarios.addEventListener('click', () => {
+          const agoraAberta = areaComentarios.classList.toggle('aberta');
+          if (agoraAberta) {
+            galeriaComentariosAbertos.add(id);
+            ouvirComentariosGaleria(id, listaComent);
+          } else {
+            galeriaComentariosAbertos.delete(id);
+            if (unsubGaleriaComentarios.has(id)) {
+              unsubGaleriaComentarios.get(id)();
+              unsubGaleriaComentarios.delete(id);
+            }
+          }
+        });
+
+        if (galeriaComentariosAbertos.has(id)) {
+          ouvirComentariosGaleria(id, listaComent);
+        }
+
+        rodape.appendChild(btnCurtir);
+        rodape.appendChild(btnComentarios);
+
+        if (podeExcluirFotoGaleria(item)) {
+          const btnExcluir = document.createElement('button');
+          btnExcluir.type = 'button';
+          btnExcluir.className = 'btn-acao-post btn-excluir-post';
+          btnExcluir.textContent = '🗑 Excluir';
+          btnExcluir.addEventListener('click', async () => {
+            const confirmar = confirm('Deseja realmente apagar esta foto da galeria?');
+            if (!confirmar) return;
+            try {
+              await deleteDoc(doc(db, 'galeria_deathsquad', id));
+            } catch (err) {
+              console.error('Erro ao excluir foto da galeria:', err);
+              alert('Não foi possível excluir a foto.');
+            }
+          });
+          rodape.appendChild(btnExcluir);
+        }
+
+        card.appendChild(img);
+        card.appendChild(titulo);
+        card.appendChild(autor);
+        card.appendChild(rodape);
+        card.appendChild(areaComentarios);
+        gridGaleriaEl.appendChild(card);
+      });
+    }
+
+    formGaleria?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!jogadorLogado || !jogadorLogado.nick) {
+        window.abrirModalLogin();
+        return;
+      }
+
+      const titulo = (tituloFotoGaleria?.value || '').trim();
+      const arquivo = arquivoFotoGaleria?.files?.[0];
+      if (!titulo || !arquivo) return;
+
+      btnEnviarGaleria.disabled = true;
+      btnEnviarGaleria.textContent = 'Enviando...';
+
+      try {
+        const imagemWebP = await comprimirImagemWebP(arquivo, LIMITE_BYTES_WEBP);
+        const urlImagem = await enviarImagemParaImgBB(imagemWebP);
+
+        await addDoc(galeriaRef, {
+          titulo,
+          imagem: urlImagem,
+          autor: jogadorLogado.nick,
+          dataTexto: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+          criadoEmLocal: Date.now(),
+          criadoEm: serverTimestamp()
+        });
+
+        formGaleria.reset();
+      } catch (err) {
+        console.error('Erro ao enviar foto para a galeria:', err);
+        alert(err.message || 'Não foi possível enviar a foto para a galeria.');
+      } finally {
+        btnEnviarGaleria.disabled = false;
+        btnEnviarGaleria.textContent = 'Enviar para a Galeria';
+      }
+    });
+
+    onSnapshot(galeriaRef, (snap) => {
+      const itens = snap.docs
+        .map((docSnap) => ({
+          id: docSnap.id,
+          data: docSnap.data()
+        }))
+        .sort((a, b) => obterTimestampMillis(b.data) - obterTimestampMillis(a.data));
+      renderizarGaleriaFirebase(itens);
+    }, (err) => {
+      console.error('Erro ao carregar galeria:', err);
+    });
+
+    onSnapshot(sugestoesRef, (snap) => {
+      const itens = snap.docs
+        .map((docSnap) => ({
+          id: docSnap.id,
+          data: docSnap.data()
+        }))
+        .sort((a, b) => obterTimestampMillis(b.data) - obterTimestampMillis(a.data));
+      renderizarSugestoes(itens);
+    }, (err) => {
+      console.error('Erro ao carregar sugestões:', err);
+    });
+
+    filtroNickInput?.addEventListener('input', () => {
+      limiteVisivelPosts = POSTS_POR_PAGINA;
+      aplicarFiltrosERenderizar();
+    });
+
+    btnFiltroFotos?.addEventListener('click', () => {
+      apenasComFoto = !apenasComFoto;
+      btnFiltroFotos.classList.toggle('ativo', apenasComFoto);
+      limiteVisivelPosts = POSTS_POR_PAGINA;
+      aplicarFiltrosERenderizar();
+    });
+
+    onSnapshot(jogadoresRef, (snap) => {
+      mapaSkinsPorNick.clear();
+      mapaAdmsPorNick.clear();
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        const nickDb = typeof d.nick === 'string' ? d.nick.trim() : '';
+        const avatarDb = typeof d.avatarUrl === 'string' ? d.avatarUrl.trim() : '';
+        const ehAdmDb = d.ADM === true;
+        if (nickDb && avatarDb) {
+          mapaSkinsPorNick.set(nickDb, avatarDb);
+        }
+        if (nickDb) {
+          mapaAdmsPorNick.set(nickDb, ehAdmDb);
+        }
+        if (jogadorLogado && jogadorLogado.nick === nickDb) {
+          jogadorLogado.docId = docSnap.id;
+          jogadorLogado.avatarUrl = avatarDb;
+          jogadorLogado.ADM = ehAdmDb;
+          localStorage.setItem(CHAVE_SESSAO, JSON.stringify(jogadorLogado));
+        }
+      });
+      atualizarEstadoLoginUI();
+      aplicarFiltrosERenderizar();
+    });
+
+    onSnapshot(postsRef, (snapshot) => {
+      todosOsPosts = snapshot.docs.map((docSnap) => ({
+        id: docSnap.id,
+        data: docSnap.data()
+      }));
+      aplicarFiltrosERenderizar();
+    }, (err) => {
+      console.error('Erro ao carregar publicações:', err);
+      listaPosts.innerHTML = '<p style="color:#ff7b7b; text-align:center; padding:16px;">Não foi possível carregar as publicações agora.</p>';
+    });
+
+    formPost.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!jogadorLogado || !jogadorLogado.nick) {
+        window.abrirModalLogin();
+        return;
+      }
+
+      const nick = nickInput.value.trim() || jogadorLogado.nick;
+      const texto = document.getElementById('textoPost').value.trim();
+      const arquivoFoto = document.getElementById('fotoPost').files[0];
+      if (!nick || !texto) return;
+
+      btnPublicar.disabled = true;
+      btnPublicar.textContent = 'Publicando...';
+
+      try {
+        let urlFoto = null;
+        if (arquivoFoto) {
+          const imagemWebP = await comprimirImagemWebP(arquivoFoto, LIMITE_BYTES_WEBP);
+          urlFoto = await enviarImagemParaImgBB(imagemWebP);
+        }
+
+        const avatarAtual = obterUrlAvatarJogador(nick, jogadorLogado.avatarUrl || '');
+
+        await addDoc(postsRef, {
+          nick,
+          texto,
+          foto: urlFoto,
+          avatarUrl: avatarAtual === SKIN_PADRAO_STEVE ? '' : avatarAtual,
+          curtidas: 0,
+          dataTexto: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+          criadoEmLocal: Date.now(),
+          criadoEm: serverTimestamp()
+        });
+        formPost.reset();
+        nickInput.value = jogadorLogado.nick;
+      } catch (erro) {
+        console.error('Erro ao publicar:', erro);
+        alert(erro.message || 'Erro ao publicar. Tente novamente.');
+      } finally {
+        btnPublicar.disabled = false;
+        btnPublicar.textContent = 'Publicar';
+      }
+    });
+
+    atualizarEstadoLoginUI();
+  </script>
+</body>
+</html>
